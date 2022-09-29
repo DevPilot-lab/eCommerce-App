@@ -510,19 +510,14 @@ namespace Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.OwnsOne("ECommerce.Domain.Entities.ValueObjects.Money", "DefaultPrice", b1 =>
+                    b.OwnsOne("ECommerce.Domain.ValueObjects.Money", "DefaultPrice", b1 =>
                         {
                             b1.Property<Guid>("ProductId")
                                 .HasColumnType("TEXT");
 
                             b1.Property<decimal>("Amount")
                                 .HasColumnType("TEXT")
-                                .HasColumnName("DefaultPrice_Amount");
-
-                            b1.Property<string>("Currency")
-                                .IsRequired()
-                                .HasColumnType("TEXT")
-                                .HasColumnName("DefaultPrice_Currency");
+                                .HasColumnName("DefaultPrice");
 
                             b1.HasKey("ProductId");
 
@@ -530,6 +525,31 @@ namespace Infrastructure.Persistence.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("ProductId");
+
+                            b1.OwnsOne("ECommerce.Domain.ValueObjects.Currency", "Currency", b2 =>
+                                {
+                                    b2.Property<Guid>("MoneyProductId")
+                                        .HasColumnType("TEXT");
+
+                                    b2.Property<string>("Name")
+                                        .HasMaxLength(25)
+                                        .HasColumnType("TEXT")
+                                        .HasColumnName("CurrencyName");
+
+                                    b2.Property<string>("Symbol")
+                                        .HasMaxLength(25)
+                                        .HasColumnType("TEXT")
+                                        .HasColumnName("CurrencySymbol");
+
+                                    b2.HasKey("MoneyProductId");
+
+                                    b2.ToTable("Products");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("MoneyProductId");
+                                });
+
+                            b1.Navigation("Currency");
                         });
 
                     b.Navigation("Branch");
@@ -551,19 +571,14 @@ namespace Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("DeliveryMethodId");
 
-                    b.OwnsOne("ECommerce.Domain.Entities.ValueObjects.Money", "Subtotal", b1 =>
+                    b.OwnsOne("ECommerce.Domain.ValueObjects.Money", "Subtotal", b1 =>
                         {
                             b1.Property<Guid>("SalesOrderId")
                                 .HasColumnType("TEXT");
 
                             b1.Property<decimal>("Amount")
                                 .HasColumnType("TEXT")
-                                .HasColumnName("Subtotal_Amount");
-
-                            b1.Property<string>("Currency")
-                                .IsRequired()
-                                .HasColumnType("TEXT")
-                                .HasColumnName("Subtotal_Currency");
+                                .HasColumnName("Subtotal");
 
                             b1.HasKey("SalesOrderId");
 
@@ -571,6 +586,31 @@ namespace Infrastructure.Persistence.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("SalesOrderId");
+
+                            b1.OwnsOne("ECommerce.Domain.ValueObjects.Currency", "Currency", b2 =>
+                                {
+                                    b2.Property<Guid>("MoneySalesOrderId")
+                                        .HasColumnType("TEXT");
+
+                                    b2.Property<string>("Name")
+                                        .HasMaxLength(25)
+                                        .HasColumnType("TEXT")
+                                        .HasColumnName("CurrencyName");
+
+                                    b2.Property<string>("Symbol")
+                                        .HasMaxLength(25)
+                                        .HasColumnType("TEXT")
+                                        .HasColumnName("CurrencySymbol");
+
+                                    b2.HasKey("MoneySalesOrderId");
+
+                                    b2.ToTable("SalesOrders");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("MoneySalesOrderId");
+                                });
+
+                            b1.Navigation("Currency");
                         });
 
                     b.Navigation("Customer");
@@ -588,19 +628,14 @@ namespace Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.OwnsOne("ECommerce.Domain.Entities.ValueObjects.Money", "Price", b1 =>
+                    b.OwnsOne("ECommerce.Domain.ValueObjects.Money", "Price", b1 =>
                         {
                             b1.Property<Guid>("SalesOrderItemId")
                                 .HasColumnType("TEXT");
 
                             b1.Property<decimal>("Amount")
                                 .HasColumnType("TEXT")
-                                .HasColumnName("Price_Amount");
-
-                            b1.Property<string>("Currency")
-                                .IsRequired()
-                                .HasColumnType("TEXT")
-                                .HasColumnName("Price_Currency");
+                                .HasColumnName("Price");
 
                             b1.HasKey("SalesOrderItemId");
 
@@ -608,6 +643,31 @@ namespace Infrastructure.Persistence.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("SalesOrderItemId");
+
+                            b1.OwnsOne("ECommerce.Domain.ValueObjects.Currency", "Currency", b2 =>
+                                {
+                                    b2.Property<Guid>("MoneySalesOrderItemId")
+                                        .HasColumnType("TEXT");
+
+                                    b2.Property<string>("Name")
+                                        .HasMaxLength(25)
+                                        .HasColumnType("TEXT")
+                                        .HasColumnName("CurrencyName");
+
+                                    b2.Property<string>("Symbol")
+                                        .HasMaxLength(25)
+                                        .HasColumnType("TEXT")
+                                        .HasColumnName("CurrencySymbol");
+
+                                    b2.HasKey("MoneySalesOrderItemId");
+
+                                    b2.ToTable("SalesOrderItems");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("MoneySalesOrderItemId");
+                                });
+
+                            b1.Navigation("Currency");
                         });
 
                     b.Navigation("Price");
