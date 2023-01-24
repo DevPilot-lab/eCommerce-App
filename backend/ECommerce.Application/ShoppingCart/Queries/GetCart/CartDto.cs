@@ -17,11 +17,5 @@ namespace ECommerce.Application.ShoppingCart.Queries.GetCart
         
         public Guid DeliveryMethodId { get; set; }
         public Guid CustomerId { get; set; }
-
-        public void Mapping(Profile profile)
-        {
-            profile.CreateMap<Cart, CartDto>()
-                .ReverseMap();
-        }
     }
 }

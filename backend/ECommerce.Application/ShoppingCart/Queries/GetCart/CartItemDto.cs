@@ -15,10 +15,5 @@ namespace ECommerce.Application.ShoppingCart.Queries.GetCart
         public string Brand { get; set; }
         public string Type { get; set; }
 
-        public void Mapping(Profile profile)
-        {
-            profile.CreateMap<CartItem, CartItemDto>()
-                .ReverseMap();
-        }
     }
 }
