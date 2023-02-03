@@ -1,13 +1,20 @@
 import { useMutation } from "react-query";
 
+import type { ProductBriefDto } from "@/features/products/types";
 import { axios } from "@/lib/axios";
 import type { MutationConfig } from "@/lib/react-query";
 import { queryClient } from "@/lib/react-query";
 
-import type { Cart } from "../types";
+import type { CartItem } from "../types";
 
-export const addItemToCart = (cart: Cart): Promise<Cart> =>
-  axios.put("/cart", cart);
+export const addItemToCart = (product: ProductBriefDto): Promise<CartItem> =>
+  axios.post("/cart/add", {
+    id: product.id,
+    productName: product.name,
+    price: product.defaultPrice.amount,
+    quantity: 1,
+    pictureUrl: product.pictureUrl,
+  });
 
 type UseAddItemToCartOptions = {
   config?: MutationConfig<typeof addItemToCart>;
@@ -18,7 +25,7 @@ export const useAddItemToCart = ({ config }: UseAddItemToCartOptions) =>
     onMutate: async (newCartData) => {
       await queryClient.cancelQueries("cart");
 
-      const oldCartData = queryClient.getQueryData<Cart>("cart");
+      const oldCartData = queryClient.getQueryData<CartItem[]>("cart");
 
       queryClient.setQueryData("cart", [oldCartData || newCartData]);
 
