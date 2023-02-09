@@ -82,10 +82,7 @@ namespace Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("FirstName")
-                        .HasColumnType("varchar(150)");
-
-                    b.Property<string>("LastName")
+                    b.Property<string>("Number")
                         .HasColumnType("varchar(150)");
 
                     b.Property<string>("State")
