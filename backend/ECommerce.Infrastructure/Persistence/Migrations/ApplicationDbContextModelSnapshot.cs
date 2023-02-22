@@ -347,7 +347,7 @@ namespace Infrastructure.Persistence.Migrations
                     b.ToTable("SalesOrderItems");
                 });
 
-            modelBuilder.Entity("ECommerce.Domain.Entities.UserFavorite", b =>
+            modelBuilder.Entity("ECommerce.Domain.Entities.UserLike", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -371,7 +371,7 @@ namespace Infrastructure.Persistence.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserFavorites");
+                    b.ToTable("UserLikes");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -699,16 +699,16 @@ namespace Infrastructure.Persistence.Migrations
                     b.Navigation("SalesOrder");
                 });
 
-            modelBuilder.Entity("ECommerce.Domain.Entities.UserFavorite", b =>
+            modelBuilder.Entity("ECommerce.Domain.Entities.UserLike", b =>
                 {
                     b.HasOne("ECommerce.Domain.Entities.Product", "Product")
-                        .WithMany("UserFavorites")
+                        .WithMany("UserLikes")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("ECommerce.Domain.Entities.Identity.AppUser", "User")
-                        .WithMany("UserFavorites")
+                        .WithMany("UserLikes")
                         .HasForeignKey("UserId");
 
                     b.Navigation("Product");
@@ -776,12 +776,12 @@ namespace Infrastructure.Persistence.Migrations
                 {
                     b.Navigation("Address");
 
-                    b.Navigation("UserFavorites");
+                    b.Navigation("UserLikes");
                 });
 
             modelBuilder.Entity("ECommerce.Domain.Entities.Product", b =>
                 {
-                    b.Navigation("UserFavorites");
+                    b.Navigation("UserLikes");
                 });
 
             modelBuilder.Entity("ECommerce.Domain.Entities.ProductBranch", b =>
