@@ -193,6 +193,9 @@ namespace Infrastructure.Persistence.Migrations
                     b.Property<Guid>("ProductId")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("PublicId")
+                        .HasColumnType("varchar(150)");
+
                     b.Property<string>("Type")
                         .HasColumnType("varchar(150)");
 
@@ -228,9 +231,6 @@ namespace Infrastructure.Persistence.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
-                        .HasColumnType("varchar(150)");
-
-                    b.Property<string>("PictureUrl")
                         .HasColumnType("varchar(150)");
 
                     b.Property<Guid>("TypeId")
